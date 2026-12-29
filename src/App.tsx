@@ -1,12 +1,16 @@
-import { useState } from 'react';
-import { AtelierIntro } from './components/AtelierIntro';
+import { lazy, Suspense, useState } from 'react';
 import { Header } from './components/Header';
 import { ChaptersOneToThree } from './components/ChaptersOneToThree';
 import { GrowthArchitecture } from './components/GrowthArchitecture';
 import { ChaptersFiveToEight } from './components/ChaptersFiveToEight';
 import { ConsultationModal } from './components/ConsultationModal';
 import { toggleScopeAddOn } from './utils/proposalLogic';
-import { generateProposalPdf } from './utils/pdfGenerator';
+
+const AtelierIntro = lazy(() =>
+  import('./components/AtelierIntro').then((m) => ({
+    default: m.AtelierIntro,
+  })),
+);
 
 function shouldSkipIntroOnLoad(): boolean {
   if (typeof window === 'undefined') return false;
@@ -29,9 +33,11 @@ export default function App() {
   };
 
   const handleDownloadPdf = () => {
-    void generateProposalPdf(selectedAddOns).then(() => {
-      setPdfDownloaded(true);
-    });
+    void import('./utils/pdfGenerator').then(({ generateProposalPdf }) =>
+      generateProposalPdf(selectedAddOns).then(() => {
+        setPdfDownloaded(true);
+      }),
+    );
   };
 
   const handleReplayIntro = () => {
@@ -42,7 +48,16 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#F5F4F1] text-[#141413]">
       {introVisible && (
-        <AtelierIntro onComplete={() => setIntroVisible(false)} />
+        <Suspense
+          fallback={
+            <div
+              className="fixed inset-0 z-50 bg-[#141413]"
+              aria-hidden="true"
+            />
+          }
+        >
+          <AtelierIntro onComplete={() => setIntroVisible(false)} />
+        </Suspense>
       )}
 
       <Header onOpenBooking={() => setBookingOpen(true)} />
