@@ -16,6 +16,7 @@ import {
 } from '../data/proposalData';
 import { summarizeScopeSelection } from '../utils/proposalLogic';
 import { BrandLockup } from './SeamlessLogos';
+import { assetUrl } from '../utils/assetUrl';
 
 interface ChaptersFiveToEightProps {
   selectedAddOns: string[];
@@ -91,7 +92,7 @@ export function ChaptersFiveToEight({
             <div className="lg:col-span-6 flex flex-col gap-6">
               <div className="overflow-hidden bg-[#1E1D1B] flex-1 min-h-[300px]">
                 <img
-                  src="/src/assets/images/ahs_showroom_lounge_1798547040195.jpg"
+                  src={assetUrl('src/assets/images/ahs_showroom_lounge_1798547040195.jpg')}
                   alt="Private bespoke menswear showroom interior with travertine cloth table"
                   className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"
@@ -158,7 +159,7 @@ export function ChaptersFiveToEight({
 
               <div className="mt-8 overflow-hidden bg-[#1E1D1B]">
                 <img
-                  src="/src/assets/images/ahs_sherwani_editorial_1798547041941.jpg"
+                  src={assetUrl('src/assets/images/ahs_sherwani_editorial_1798547041941.jpg')}
                   alt="Bespoke charcoal and ivory embroidered sherwani and prince coat in stone gallery"
                   className="w-full aspect-[3/4] object-cover"
                   referrerPolicy="no-referrer"

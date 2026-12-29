@@ -10,6 +10,7 @@ import {
   GROWTH_STATIONS,
   ROADMAP_PHASES,
 } from '../data/proposalData';
+import { assetUrl } from './assetUrl';
 
 async function loadImageAsDataUrl(url: string): Promise<{
   dataUrl: string;
@@ -56,10 +57,10 @@ export async function generateProposalPdf(
   const maxWidth = pageWidth - margin * 2;
 
   const [ahsLight, rexLight, ahsDark, rexDark] = await Promise.all([
-    loadImageAsDataUrl('/assets/logos/ahs-light.png'),
-    loadImageAsDataUrl('/assets/logos/rex-light.png'),
-    loadImageAsDataUrl('/assets/logos/ahs-dark.png'),
-    loadImageAsDataUrl('/assets/logos/rex-dark.png'),
+    loadImageAsDataUrl(assetUrl('assets/logos/ahs-light.png')),
+    loadImageAsDataUrl(assetUrl('assets/logos/rex-light.png')),
+    loadImageAsDataUrl(assetUrl('assets/logos/ahs-dark.png')),
+    loadImageAsDataUrl(assetUrl('assets/logos/rex-dark.png')),
   ]);
 
   const drawLightPageChrome = (chapterLabel: string, pageNum: number) => {

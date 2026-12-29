@@ -4,6 +4,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { Volume2, VolumeX, ArrowRight } from 'lucide-react';
 import { AhsLogo, RexMediaLogo } from './SeamlessLogos';
 import { atelierAudio } from '../utils/atelierAudio';
+import { assetUrl } from '../utils/assetUrl';
 
 interface AtelierIntroProps {
   onComplete: () => void;
@@ -681,7 +682,7 @@ export function AtelierIntro({ onComplete }: AtelierIntroProps) {
       {webglFallback && (
         <div className="absolute inset-0 flex items-center justify-center bg-[#141413]">
           <img
-            src="/src/assets/images/ahs_atelier_hero_1798547041228.jpg"
+            src={assetUrl('src/assets/images/ahs_atelier_hero_1798547041228.jpg')}
             alt="AHS - House of Bespoke Atelier"
             className="w-full h-full object-cover opacity-35"
             referrerPolicy="no-referrer"

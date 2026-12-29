@@ -7,6 +7,7 @@ import {
   COMPETITORS,
 } from '../data/proposalData';
 import { BrandLockup } from './SeamlessLogos';
+import { assetUrl } from '../utils/assetUrl';
 
 interface ChaptersOneToThreeProps {
   onDownloadPdf: () => void;
@@ -85,7 +86,7 @@ export function ChaptersOneToThree({
             <div className="lg:col-span-6">
               <div className="relative h-full min-h-[340px] lg:min-h-[480px] overflow-hidden bg-[#1E1D1B]">
                 <img
-                  src="/src/assets/images/ahs_atelier_hero_1798547041228.jpg"
+                  src={assetUrl('src/assets/images/ahs_atelier_hero_1798547041228.jpg')}
                   alt="Bespoke tailored charcoal suit jacket on dress form inside atelier"
                   className="w-full h-full lg:h-full object-cover"
                   referrerPolicy="no-referrer"
@@ -231,7 +232,7 @@ export function ChaptersOneToThree({
             <div className="lg:col-span-5">
               <div className="h-full min-h-[300px] overflow-hidden bg-[#1E1D1B]">
                 <img
-                  src="/src/assets/images/ahs_fabric_craft_1798547040252.jpg"
+                  src={assetUrl('src/assets/images/ahs_fabric_craft_1798547040252.jpg')}
                   alt="Master tailor hand-basting bespoke charcoal wool lapel"
                   className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"

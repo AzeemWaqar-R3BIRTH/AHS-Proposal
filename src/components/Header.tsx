@@ -1,3 +1,5 @@
+import { assetUrl } from '../utils/assetUrl';
+
 interface HeaderProps {
   onOpenBooking: () => void;
 }
@@ -20,7 +22,7 @@ export function Header({ onOpenBooking }: HeaderProps) {
           className="inline-flex items-center shrink-0 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9A7B4F]"
         >
           <img
-            src="/assets/logos/ahs-dark.png"
+            src={assetUrl('assets/logos/ahs-dark.png')}
             alt="AHS - House of Bespoke"
             className="h-9 w-auto object-contain"
             referrerPolicy="no-referrer"

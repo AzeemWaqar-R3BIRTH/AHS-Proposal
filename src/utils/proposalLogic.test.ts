@@ -8,6 +8,7 @@ import {
   summarizeScopeSelection,
   validateConsultationForm,
 } from './proposalLogic';
+import { resolveAssetUrl } from './assetUrl';
 
 test('filterGrowthStations returns all 8 stations for All and filters accurately by classification', () => {
   assert.equal(filterGrowthStations(GROWTH_STATIONS, 'All').length, 8);
@@ -59,4 +60,19 @@ test('validateConsultationForm rejects empty name or short phone and accepts val
   });
   assert.equal(valid.valid, true);
   assert.deepEqual(valid.errors, {});
+});
+
+test('resolveAssetUrl handles root domain and GitHub Pages subpath bases cleanly', () => {
+  assert.equal(
+    resolveAssetUrl('/assets/logos/ahs-dark.png', '/'),
+    '/assets/logos/ahs-dark.png',
+  );
+  assert.equal(
+    resolveAssetUrl('assets/logos/ahs-dark.png', '/AHS-Proposal/'),
+    '/AHS-Proposal/assets/logos/ahs-dark.png',
+  );
+  assert.equal(
+    resolveAssetUrl('/src/assets/images/hero.jpg', '/AHS-Proposal'),
+    '/AHS-Proposal/src/assets/images/hero.jpg',
+  );
 });

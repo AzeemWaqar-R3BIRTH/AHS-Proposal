@@ -1,13 +1,14 @@
+import { assetUrl } from '../utils/assetUrl';
+
 interface LogoProps {
   surface: 'light' | 'dark';
   className?: string;
 }
 
 export function AhsLogo({ surface, className = 'h-9 w-auto' }: LogoProps) {
-  const src =
-    surface === 'dark'
-      ? '/assets/logos/ahs-light.png'
-      : '/assets/logos/ahs-dark.png';
+  const src = assetUrl(
+    surface === 'dark' ? 'assets/logos/ahs-light.png' : 'assets/logos/ahs-dark.png',
+  );
 
   return (
     <img
@@ -21,10 +22,9 @@ export function AhsLogo({ surface, className = 'h-9 w-auto' }: LogoProps) {
 }
 
 export function RexMediaLogo({ surface, className = 'h-7 w-auto' }: LogoProps) {
-  const src =
-    surface === 'dark'
-      ? '/assets/logos/rex-light.png'
-      : '/assets/logos/rex-dark.png';
+  const src = assetUrl(
+    surface === 'dark' ? 'assets/logos/rex-light.png' : 'assets/logos/rex-dark.png',
+  );
 
   return (
     <img
