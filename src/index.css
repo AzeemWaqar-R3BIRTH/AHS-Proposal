@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+:root {
+  --ahs-chalk: #f5f4f1;
+  --ahs-stone: #e9e7e2;
+  --ahs-silver: #c8c8c6;
+  --ahs-obsidian: #141413;
+  --ahs-charcoal: #1e1d1b;
+  --ahs-ink: #141413;
+  --ahs-muted: #5a5853;
+  --ahs-brass: #9a7b4f;
+  --ahs-brass-light: #c5a572;
+  --ahs-hairline-light: rgba(20, 20, 19, 0.1);
+  --ahs-hairline-dark: rgba(245, 244, 241, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-display {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-sans-body {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-mono-tabular {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.headline-balance {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
