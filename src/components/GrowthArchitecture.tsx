@@ -161,7 +161,6 @@ export function GrowthArchitecture() {
                   fill="none"
                   stroke="rgba(197,165,114,0.18)"
                   strokeWidth="0.35"
-                  strokeDasharray="1.8 1.8"
                 />
                 <circle
                   cx="50"
@@ -224,7 +223,6 @@ export function GrowthArchitecture() {
                             : 'rgba(245,244,241,0.06)'
                       }
                       strokeWidth={isActive ? '0.6' : '0.28'}
-                      strokeDasharray={isActive ? undefined : '1.4 1.4'}
                       vectorEffect="non-scaling-stroke"
                     />
                   );
