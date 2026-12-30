@@ -1,6 +1,10 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { CheckCircle2, MessageCircle, X } from 'lucide-react';
-import { AGENCY_CONFIG, CLIENT_PROFILE } from '../data/proposalData';
+import {
+  AGENCY_CONFIG,
+  CLIENT_PROFILE,
+  PACKAGE_DETAILS,
+} from '../data/proposalData';
 import {
   validateConsultationForm,
   type ConsultationFormInput,
@@ -10,19 +14,14 @@ import { BrandLockup } from './SeamlessLogos';
 interface ConsultationModalProps {
   open: boolean;
   onClose: () => void;
-  selectedAddOnCount: number;
 }
 
-export function ConsultationModal({
-  open,
-  onClose,
-  selectedAddOnCount,
-}: ConsultationModalProps) {
+export function ConsultationModal({ open, onClose }: ConsultationModalProps) {
   const [form, setForm] = useState<ConsultationFormInput>({
     fullName: '',
-    roleOrCompany: 'AHS - House of Bespoke',
+    roleOrCompany: CLIENT_PROFILE.name,
     phoneOrWhatsapp: '',
-    preferredFocus: 'Full 8-Layer Partnership (90-Day Foundation)',
+    preferredFocus: `${PACKAGE_DETAILS.name} (${PACKAGE_DETAILS.priceDisplay} / Mo)`,
     notes: '',
   });
   const [errors, setErrors] = useState<
@@ -84,7 +83,7 @@ export function ConsultationModal({
           <div className="py-8" data-testid="booking-confirmation">
             <div className="inline-flex items-center gap-2 text-sm font-medium text-[#9A7B4F] mb-3">
               <CheckCircle2 className="w-5 h-5" />
-              <span>Consultation Request Recorded</span>
+              <span>Consultation Request Ready</span>
             </div>
             <h2
               id="consultation-modal-title"
@@ -93,12 +92,12 @@ export function ConsultationModal({
               Thank you, {form.fullName.trim()}.
             </h2>
             <p className="mt-3 text-sm text-[#5A5853] leading-relaxed">
-              Your private strategy session details for {CLIENT_PROFILE.name} ({selectedAddOnCount} optional add-on modules included) are ready. For immediate scheduling with Rex Media, open WhatsApp directly below.
+              Your consultation request for {CLIENT_PROFILE.name} ({PACKAGE_DETAILS.priceDisplay} / Month, 12 Reels & 8 Static / Carousel Posts) is ready. Continue on WhatsApp below to lock your shoot dates.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
                 href={`${AGENCY_CONFIG.whatsappHref}?text=${encodeURIComponent(
-                  `Hello Rex Media, this is ${form.fullName} regarding the ${CLIENT_PROFILE.name} growth proposal (${form.preferredFocus}).`,
+                  `Hello Rex Media, this is ${form.fullName} regarding the ${CLIENT_PROFILE.name} proposal (${PACKAGE_DETAILS.priceDisplay} per month).`,
                 )}`}
                 target="_blank"
                 rel="noreferrer"
@@ -126,10 +125,10 @@ export function ConsultationModal({
                 id="consultation-modal-title"
                 className="mt-1 font-display text-3xl font-medium text-[#141413]"
               >
-                Schedule Your Atelier Growth Review
+                Book Your Consultation
               </h2>
               <p className="mt-1.5 text-xs text-[#5A5853]">
-                8 Core Layers + {selectedAddOnCount} Optional Modules Selected
+                {PACKAGE_DETAILS.name} · {PACKAGE_DETAILS.priceDisplay} / Month · 12 Reels & 8 Static / Carousel Posts
               </p>
             </div>
 
@@ -163,7 +162,7 @@ export function ConsultationModal({
                   htmlFor="booking-role"
                   className="block text-xs font-medium text-[#141413] mb-1.5"
                 >
-                  Role / Branch
+                  Role
                 </label>
                 <input
                   id="booking-role"
@@ -206,40 +205,10 @@ export function ConsultationModal({
 
             <div>
               <label
-                htmlFor="booking-focus"
-                className="block text-xs font-medium text-[#141413] mb-1.5"
-              >
-                Preferred Partnership Focus
-              </label>
-              <select
-                id="booking-focus"
-                value={form.preferredFocus}
-                onChange={(e) =>
-                  setForm((prev) => ({ ...prev, preferredFocus: e.target.value }))
-                }
-                className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#141413]/20 text-[#141413] focus:outline-none focus:border-[#9A7B4F]"
-              >
-                <option value="Full 8-Layer Partnership (90-Day Foundation)">
-                  Full 8-Layer Partnership (90-Day Foundation)
-                </option>
-                <option value="Atelier Production & Instagram Stewardship">
-                  Atelier Production & Instagram Stewardship
-                </option>
-                <option value="Paid Acquisition & Diaspora Wedding Funnel">
-                  Paid Acquisition & Diaspora Wedding Funnel
-                </option>
-                <option value="Local SEO, Google Maps & Conversion Funnel">
-                  Local SEO, Google Maps & Conversion Funnel
-                </option>
-              </select>
-            </div>
-
-            <div>
-              <label
                 htmlFor="booking-notes"
                 className="block text-xs font-medium text-[#141413] mb-1.5"
               >
-                Atelier Priorities or Upcoming Collection Dates
+                Preferred Shoot Window or Notes
               </label>
               <textarea
                 id="booking-notes"
@@ -248,7 +217,7 @@ export function ConsultationModal({
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, notes: e.target.value }))
                 }
-                placeholder="Share upcoming wedding season launches, Phase 8 shoot availability, or targets..."
+                placeholder="Share preferred Phase 8 shoot dates or upcoming collection timeline..."
                 className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#141413]/20 text-[#141413] focus:outline-none focus:border-[#9A7B4F]"
               />
             </div>
@@ -260,13 +229,13 @@ export function ConsultationModal({
                 rel="noreferrer"
                 className="text-xs font-medium text-[#5A5853] hover:text-[#141413] underline underline-offset-4"
               >
-                Or message {AGENCY_CONFIG.phoneDisplay} directly
+                Or message {AGENCY_CONFIG.phoneDisplay}
               </a>
               <button
                 type="submit"
                 className="px-6 py-3 text-sm font-medium bg-[#141413] text-[#F5F4F1] hover:bg-[#9A7B4F] hover:text-[#141413] transition-colors cursor-pointer"
               >
-                Confirm Strategy Call
+                Confirm Consultation
               </button>
             </div>
           </form>

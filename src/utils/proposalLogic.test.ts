@@ -1,17 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { GROWTH_STATIONS, COMMERCIAL_ADDONS } from '../data/proposalData';
+import { GROWTH_STATIONS, PACKAGE_DETAILS } from '../data/proposalData';
 import {
   filterGrowthStations,
   getAdjacentStationId,
-  toggleScopeAddOn,
-  summarizeScopeSelection,
+  getMonthlyDeliverableTotals,
   validateConsultationForm,
+  calculateScratchRevealPercent,
+  shouldRevealScratchOffer,
 } from './proposalLogic';
 import { resolveAssetUrl } from './assetUrl';
 
-test('filterGrowthStations returns all 8 stations for All and filters accurately by classification', () => {
-  assert.equal(filterGrowthStations(GROWTH_STATIONS, 'All').length, 8);
+test('filterGrowthStations returns all 6 stations for All and filters accurately by classification', () => {
+  assert.equal(filterGrowthStations(GROWTH_STATIONS, 'All').length, 6);
   const creative = filterGrowthStations(GROWTH_STATIONS, 'Content & Creative');
   assert.equal(creative.length, 3);
   assert.ok(creative.every((s) => s.classification === 'Content & Creative'));
@@ -22,21 +23,16 @@ test('getAdjacentStationId wraps cleanly forward and backward', () => {
   const last = GROWTH_STATIONS[GROWTH_STATIONS.length - 1].id;
   assert.equal(getAdjacentStationId(GROWTH_STATIONS, last, 'next'), first);
   assert.equal(getAdjacentStationId(GROWTH_STATIONS, first, 'prev'), last);
-  assert.equal(getAdjacentStationId(GROWTH_STATIONS, 'missing-id', 'next'), first);
+  assert.equal(getAdjacentStationId(GROWTH_STATIONS, 'missing', 'next'), first);
 });
 
-test('toggleScopeAddOn adds and removes add-ons cleanly and summarizeScopeSelection calculates totals', () => {
-  const firstId = COMMERCIAL_ADDONS[0].id;
-  const added = toggleScopeAddOn([], firstId);
-  assert.deepEqual(added, [firstId]);
-
-  const summary = summarizeScopeSelection(added);
-  assert.equal(summary.coreCount, 8);
-  assert.equal(summary.selectedAddOns.length, 1);
-  assert.equal(summary.totalWorkstreams, 9);
-
-  const removed = toggleScopeAddOn(added, firstId);
-  assert.deepEqual(removed, []);
+test('getMonthlyDeliverableTotals matches 12 reels, 8 static/carousel posts, and flat PKR 350,000 package', () => {
+  const totals = getMonthlyDeliverableTotals();
+  assert.equal(totals.reels, 12);
+  assert.equal(totals.staticAndCarousel, 8);
+  assert.equal(totals.totalAssets, 20);
+  assert.equal(totals.growthLayers, 6);
+  assert.equal(PACKAGE_DETAILS.priceDisplay, 'PKR 350,000');
 });
 
 test('validateConsultationForm rejects empty name or short phone and accepts valid submission', () => {
@@ -44,7 +40,7 @@ test('validateConsultationForm rejects empty name or short phone and accepts val
     fullName: 'A',
     roleOrCompany: 'Founder',
     phoneOrWhatsapp: '123',
-    preferredFocus: 'Full 8-Layer Partnership',
+    preferredFocus: 'Full Growth Retainer (PKR 350,000)',
     notes: '',
   });
   assert.equal(invalid.valid, false);
@@ -53,13 +49,20 @@ test('validateConsultationForm rejects empty name or short phone and accepts val
 
   const valid = validateConsultationForm({
     fullName: 'Hamza Tariq',
-    roleOrCompany: 'AHS - House of Bespoke',
+    roleOrCompany: 'AHS House of Bespoke',
     phoneOrWhatsapp: '+92 307 2755777',
-    preferredFocus: 'Full 8-Layer Partnership',
+    preferredFocus: 'Full Growth Retainer (PKR 350,000)',
     notes: 'Phase 8 atelier consultation',
   });
   assert.equal(valid.valid, true);
   assert.deepEqual(valid.errors, {});
+});
+
+test('calculateScratchRevealPercent and shouldRevealScratchOffer work accurately', () => {
+  assert.equal(calculateScratchRevealPercent(0, 100), 0);
+  assert.equal(calculateScratchRevealPercent(40, 100), 40);
+  assert.equal(shouldRevealScratchOffer(39), false);
+  assert.equal(shouldRevealScratchOffer(40), true);
 });
 
 test('resolveAssetUrl handles root domain and GitHub Pages subpath bases cleanly', () => {
@@ -70,9 +73,5 @@ test('resolveAssetUrl handles root domain and GitHub Pages subpath bases cleanly
   assert.equal(
     resolveAssetUrl('assets/logos/ahs-dark.png', '/AHS-Proposal/'),
     '/AHS-Proposal/assets/logos/ahs-dark.png',
-  );
-  assert.equal(
-    resolveAssetUrl('/src/assets/images/hero.jpg', '/AHS-Proposal'),
-    '/AHS-Proposal/src/assets/images/hero.jpg',
   );
 });

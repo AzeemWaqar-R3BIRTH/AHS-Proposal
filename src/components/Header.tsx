@@ -8,8 +8,8 @@ const NAV_LINKS = [
   { href: '#chapter-01', label: 'Opportunity' },
   { href: '#chapter-02', label: 'Audit' },
   { href: '#chapter-03', label: 'Competitors' },
-  { href: '#chapter-04', label: 'Architecture' },
-  { href: '#chapter-07', label: 'Roadmap' },
+  { href: '#chapter-04', label: 'System' },
+  { href: '#chapter-05', label: 'Package' },
 ];
 
 export function Header({ onOpenBooking }: HeaderProps) {
@@ -18,19 +18,19 @@ export function Header({ onOpenBooking }: HeaderProps) {
       <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
         <a
           href="#chapter-01"
-          aria-label="AHS - House of Bespoke Proposal Home"
+          aria-label="AHS House of Bespoke Proposal Home"
           className="inline-flex items-center shrink-0 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9A7B4F]"
         >
           <img
             src={assetUrl('assets/logos/ahs-dark.png')}
-            alt="AHS - House of Bespoke"
+            alt="AHS House of Bespoke"
             className="h-9 w-auto object-contain"
             referrerPolicy="no-referrer"
           />
         </a>
 
         <nav
-          aria-label="Proposal Chapters"
+          aria-label="Proposal Sections"
           className="hidden md:flex items-center gap-7 text-sm font-medium text-[#5A5853]"
         >
           {NAV_LINKS.map((item) => (

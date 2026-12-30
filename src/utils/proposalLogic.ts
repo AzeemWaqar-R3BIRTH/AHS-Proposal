@@ -1,7 +1,5 @@
 import {
-  COMMERCIAL_ADDONS,
   GROWTH_STATIONS,
-  type CommercialAddOn,
   type GrowthCategory,
   type GrowthStation,
 } from '../data/proposalData';
@@ -47,31 +45,35 @@ export function getAdjacentStationId(
   return stations[(currentIndex - 1 + stations.length) % stations.length].id;
 }
 
-export function toggleScopeAddOn(selectedIds: string[], addOnId: string): string[] {
-  if (selectedIds.includes(addOnId)) {
-    return selectedIds.filter((id) => id !== addOnId);
-  }
-  return [...selectedIds, addOnId];
+export function getMonthlyDeliverableTotals(): {
+  reels: number;
+  staticAndCarousel: number;
+  totalAssets: number;
+  growthLayers: number;
+} {
+  return {
+    reels: 12,
+    staticAndCarousel: 8,
+    totalAssets: 20,
+    growthLayers: GROWTH_STATIONS.length,
+  };
 }
 
-export function summarizeScopeSelection(
-  selectedAddOnIds: string[],
-  allAddOns: CommercialAddOn[] = COMMERCIAL_ADDONS,
-  coreCount: number = GROWTH_STATIONS.length,
-): {
-  coreCount: number;
-  selectedAddOns: CommercialAddOn[];
-  totalWorkstreams: number;
-  phasesCovered: string[];
-} {
-  const selectedAddOns = allAddOns.filter((item) => selectedAddOnIds.includes(item.id));
-  const phases = Array.from(new Set(['Month 01–03 Core Retainer', ...selectedAddOns.map((a) => a.recommendedPhase)]));
-  return {
-    coreCount,
-    selectedAddOns,
-    totalWorkstreams: coreCount + selectedAddOns.length,
-    phasesCovered: phases,
-  };
+export function calculateScratchRevealPercent(
+  clearedCount: number,
+  totalSampled: number,
+): number {
+  if (totalSampled <= 0 || clearedCount <= 0) {
+    return 0;
+  }
+  return Math.min(100, Math.round((clearedCount / totalSampled) * 100));
+}
+
+export function shouldRevealScratchOffer(
+  percentCleared: number,
+  threshold = 40,
+): boolean {
+  return percentCleared >= threshold;
 }
 
 export function validateConsultationForm(

@@ -4,7 +4,6 @@ import { ChaptersOneToThree } from './components/ChaptersOneToThree';
 import { GrowthArchitecture } from './components/GrowthArchitecture';
 import { ChaptersFiveToEight } from './components/ChaptersFiveToEight';
 import { ConsultationModal } from './components/ConsultationModal';
-import { toggleScopeAddOn } from './utils/proposalLogic';
 
 const AtelierIntro = lazy(() =>
   import('./components/AtelierIntro').then((m) => ({
@@ -22,19 +21,12 @@ export default function App() {
   const [introVisible, setIntroVisible] = useState<boolean>(
     () => !shouldSkipIntroOnLoad(),
   );
-  const [selectedAddOns, setSelectedAddOns] = useState<string[]>([
-    'lookbook-film',
-  ]);
   const [bookingOpen, setBookingOpen] = useState<boolean>(false);
   const [pdfDownloaded, setPdfDownloaded] = useState<boolean>(false);
 
-  const handleToggleAddOn = (id: string) => {
-    setSelectedAddOns((prev) => toggleScopeAddOn(prev, id));
-  };
-
   const handleDownloadPdf = () => {
     void import('./utils/pdfGenerator').then(({ generateProposalPdf }) =>
-      generateProposalPdf(selectedAddOns).then(() => {
+      generateProposalPdf().then(() => {
         setPdfDownloaded(true);
       }),
     );
@@ -69,8 +61,6 @@ export default function App() {
         />
         <GrowthArchitecture />
         <ChaptersFiveToEight
-          selectedAddOns={selectedAddOns}
-          onToggleAddOn={handleToggleAddOn}
           onDownloadPdf={handleDownloadPdf}
           pdfDownloaded={pdfDownloaded}
           onOpenBooking={() => setBookingOpen(true)}
@@ -81,7 +71,6 @@ export default function App() {
       <ConsultationModal
         open={bookingOpen}
         onClose={() => setBookingOpen(false)}
-        selectedAddOnCount={selectedAddOns.length}
       />
     </div>
   );

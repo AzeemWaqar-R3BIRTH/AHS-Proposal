@@ -13,7 +13,7 @@ export function AhsLogo({ surface, className = 'h-9 w-auto' }: LogoProps) {
   return (
     <img
       src={src}
-      alt="AHS - House of Bespoke"
+      alt="AHS House of Bespoke"
       className={`block object-contain select-none ${className}`}
       referrerPolicy="no-referrer"
       draggable={false}
