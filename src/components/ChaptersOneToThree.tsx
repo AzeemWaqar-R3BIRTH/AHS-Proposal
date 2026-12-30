@@ -5,10 +5,8 @@ import {
   CLIENT_PROFILE,
   COMPETITIVE_ADVANTAGES,
   COMPETITORS,
-  PACKAGE_DETAILS,
 } from '../data/proposalData';
 import { BrandLockup } from './SeamlessLogos';
-import { AtelierScratchReveal } from './AtelierScratchReveal';
 
 interface ChaptersOneToThreeProps {
   onDownloadPdf: () => void;
@@ -104,43 +102,43 @@ export function ChaptersOneToThree({
               </div>
             </div>
 
-            {/* Clean Executive Retainer Card (replaces removed schematic) */}
+            {/* Quiet Atelier Profile Card (No pricing or scope upfront) */}
             <div className="lg:col-span-5">
               <div className="h-full bg-[#141413] text-[#F5F4F1] border border-[#141413]/15 p-7 sm:p-9 flex flex-col justify-between">
                 <div>
                   <p className="font-mono-tabular text-xs uppercase tracking-[0.2em] text-[#C5A572]">
-                    Proposed Monthly Scope
+                    Atelier Profile
                   </p>
-                  <p className="mt-4 font-display text-5xl font-medium text-[#F5F4F1] leading-none">
-                    {PACKAGE_DETAILS.priceDisplay}
+                  <p className="mt-4 font-display text-3xl sm:text-4xl font-medium text-[#F5F4F1] leading-tight">
+                    {CLIENT_PROFILE.name}
                   </p>
                   <p className="mt-2 text-xs text-[#F5F4F1]/65 uppercase tracking-[0.16em]">
-                    {PACKAGE_DETAILS.billingCycle} · {PACKAGE_DETAILS.horizon}
+                    {CLIENT_PROFILE.industry}
                   </p>
                 </div>
 
-                <div className="my-8 grid grid-cols-2 gap-6 py-6 border-t border-b border-[#F5F4F1]/12">
+                <div className="my-7 py-6 border-t border-b border-[#F5F4F1]/12 space-y-4">
                   <div>
-                    <p className="font-mono-tabular text-4xl font-medium text-[#C5A572]">
-                      12
+                    <p className="font-mono-tabular text-[11px] uppercase tracking-[0.16em] text-[#C5A572]">
+                      Location
                     </p>
-                    <p className="mt-1.5 text-xs text-[#F5F4F1]/80 uppercase tracking-[0.12em]">
-                      Reels / Month
+                    <p className="mt-1 text-sm text-[#F5F4F1]/85 leading-snug">
+                      {CLIENT_PROFILE.address}
                     </p>
                   </div>
                   <div>
-                    <p className="font-mono-tabular text-4xl font-medium text-[#C5A572]">
-                      08
+                    <p className="font-mono-tabular text-[11px] uppercase tracking-[0.16em] text-[#C5A572]">
+                      Active Channels
                     </p>
-                    <p className="mt-1.5 text-xs text-[#F5F4F1]/80 uppercase tracking-[0.12em]">
-                      Static & Carousel
+                    <p className="mt-1 text-sm text-[#F5F4F1]/85">
+                      Instagram ({CLIENT_PROFILE.instagramHandle}) · WhatsApp Concierge
                     </p>
                   </div>
                 </div>
 
                 <div>
                   <p className="text-xs text-[#C5A572] font-medium uppercase tracking-[0.16em]">
-                    House Focus · Karachi
+                    Signature Categories
                   </p>
                   <p className="mt-2 text-sm text-[#F5F4F1]/80 leading-relaxed">
                     {CLIENT_PROFILE.primaryOfferings.join(' · ')}
@@ -348,10 +346,6 @@ export function ChaptersOneToThree({
             ))}
           </div>
 
-          {/* Moved Scratch Off Reveal Card (Strategic Thesis) */}
-          <div className="mt-10">
-            <AtelierScratchReveal />
-          </div>
         </div>
       </section>
     </>

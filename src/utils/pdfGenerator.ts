@@ -8,7 +8,6 @@ import {
   GROWTH_STATIONS,
   PACKAGE_DETAILS,
   ROADMAP_PHASES,
-  SCRATCH_INSIGHT_CARD,
 } from '../data/proposalData';
 import { assetUrl } from './assetUrl';
 
@@ -160,57 +159,52 @@ export async function generateProposalPdf(): Promise<void> {
     5.6,
   );
 
-  // Executive Package Highlight Panel on Cover
-  const panelY = Math.max(subEndY + 18, 162);
+  // Executive Atelier Profile Panel on Cover (No pricing or monthly scope up front)
+  const panelY = Math.max(subEndY + 20, 162);
   doc.setFillColor(...COLORS.charcoal);
-  doc.rect(M, panelY, CW, 42, 'F');
+  doc.rect(M, panelY, CW, 56, 'F');
   doc.setDrawColor(...COLORS.brassLight);
   doc.setLineWidth(0.35);
-  doc.rect(M, panelY, CW, 42, 'S');
+  doc.rect(M, panelY, CW, 56, 'S');
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(7.5);
   doc.setTextColor(...COLORS.brassLight);
-  doc.text('MONTHLY RETAINER PACKAGE', M + 8, panelY + 10);
+  doc.text('ATELIER PROFILE', M + 8, panelY + 10);
 
   doc.setFont('times', 'bold');
-  doc.setFontSize(26);
+  doc.setFontSize(22);
   doc.setTextColor(...COLORS.chalk);
-  doc.text(PACKAGE_DETAILS.priceDisplay, M + 8, panelY + 23);
+  doc.text(CLIENT_PROFILE.name, M + 8, panelY + 21);
 
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8.5);
+  doc.setFontSize(9);
   doc.setTextColor(...COLORS.whiteSoft);
   doc.text(
-    `${PACKAGE_DETAILS.billingCycle}  ·  ${PACKAGE_DETAILS.horizon}  ·  Ad Spend Separate`,
+    `${CLIENT_PROFILE.industry}  ·  ${CLIENT_PROFILE.locationLabel}, ${CLIENT_PROFILE.city}`,
     M + 8,
-    panelY + 32,
+    panelY + 29,
   );
 
-  // Right side metric counters inside cover panel
   doc.setDrawColor(...COLORS.ruleDark);
-  doc.line(M + 108, panelY + 8, M + 108, panelY + 34);
+  doc.line(M + 8, panelY + 35, M + CW - 8, panelY + 35);
 
-  doc.setFont('times', 'bold');
-  doc.setFontSize(24);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(7);
   doc.setTextColor(...COLORS.brassLight);
-  doc.text('12', M + 116, panelY + 21);
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(7.5);
-  doc.setTextColor(...COLORS.whiteSoft);
-  doc.text('REELS / MONTH', M + 116, panelY + 28);
+  doc.text('SIGNATURE CATEGORIES', M + 8, panelY + 42.5);
 
-  doc.setFont('times', 'bold');
-  doc.setFontSize(24);
-  doc.setTextColor(...COLORS.brassLight);
-  doc.text('08', M + 146, panelY + 21);
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(7.5);
-  doc.setTextColor(...COLORS.whiteSoft);
-  doc.text('STATIC / CAROUSEL', M + 146, panelY + 28);
+  doc.setFontSize(8.2);
+  doc.setTextColor(...COLORS.chalk);
+  doc.text(
+    CLIENT_PROFILE.primaryOfferings.slice(0, 2).join('  ·  '),
+    M + 8,
+    panelY + 49,
+  );
 
   // Verified Client Details Block
-  const clientY = panelY + 56;
+  const clientY = panelY + 70;
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(8);
   doc.setTextColor(...COLORS.brassLight);
@@ -439,7 +433,7 @@ export async function generateProposalPdf(): Promise<void> {
   });
 
   // =========================================================================
-  // PAGE 3: GROWTH SYSTEM & STRATEGIC THESIS
+  // PAGE 3: CONNECTED GROWTH SYSTEM
   // =========================================================================
   doc.addPage();
   drawLightChrome('04  ·  Connected Growth System', 3);
@@ -454,33 +448,20 @@ export async function generateProposalPdf(): Promise<void> {
   doc.setTextColor(...COLORS.ink);
   doc.text('Six Interlocking Layers Built for Private Fittings', M, 39);
 
-  // Dark Thesis Callout Card
-  const thesisY = 47;
-  doc.setFillColor(...COLORS.obsidian);
-  doc.rect(M, thesisY, CW, 34, 'F');
-  doc.setFillColor(...COLORS.brassLight);
-  doc.rect(M, thesisY, 2.2, 34, 'F');
-
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(7.2);
-  doc.setTextColor(...COLORS.brassLight);
-  doc.text('CORE STRATEGIC THESIS', M + 8, thesisY + 9);
-
-  doc.setFont('times', 'bold');
-  doc.setFontSize(15.5);
-  doc.setTextColor(...COLORS.chalk);
-  doc.text(SCRATCH_INSIGHT_CARD.title, M + 8, thesisY + 17.5);
-
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8.2);
-  doc.setTextColor(...COLORS.whiteSoft);
-  writeWrapped(SCRATCH_INSIGHT_CARD.description, M + 8, thesisY + 23.5, CW - 14, 3.8);
+  doc.setFontSize(9);
+  doc.setTextColor(...COLORS.muted);
+  doc.text(
+    'Every layer reinforces the next, guiding DHA and Clifton audiences from discovery into confirmed fittings.',
+    M,
+    46,
+  );
 
   // 2 x 3 Layer Cards Grid
-  const gridTop = thesisY + 44;
+  const gridTop = 55;
   const cardW = (CW - colGap) / 2;
-  const cardH = 51;
-  const rowGap = 6;
+  const cardH = 56;
+  const rowGap = 8;
 
   GROWTH_STATIONS.forEach((station, idx) => {
     const col = idx % 2;

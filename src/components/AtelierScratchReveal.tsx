@@ -5,8 +5,8 @@ import {
   useState,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
-import { CheckCircle2, RotateCcw, Sparkles } from 'lucide-react';
-import { SCRATCH_INSIGHT_CARD } from '../data/proposalData';
+import { RotateCcw, Sparkles } from 'lucide-react';
+import { PACKAGE_DETAILS } from '../data/proposalData';
 import {
   calculateScratchRevealPercent,
   shouldRevealScratchOffer,
@@ -35,8 +35,8 @@ export function AtelierScratchReveal({
     if (!canvas || !container) return;
 
     const rect = container.getBoundingClientRect();
-    const width = Math.max(300, Math.round(rect.width));
-    const height = Math.max(190, Math.round(rect.height));
+    const width = Math.max(240, Math.round(rect.width));
+    const height = Math.max(132, Math.round(rect.height));
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     canvas.width = width * dpr;
@@ -58,40 +58,32 @@ export function AtelierScratchReveal({
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, width, height);
 
-    ctx.strokeStyle = 'rgba(20, 20, 19, 0.07)';
+    ctx.strokeStyle = 'rgba(20, 20, 19, 0.08)';
     ctx.lineWidth = 1;
-    for (let x = -height; x < width + height; x += 10) {
+    for (let x = -height; x < width + height; x += 9) {
       ctx.beginPath();
       ctx.moveTo(x, 0);
       ctx.lineTo(x + height * 0.45, height);
       ctx.stroke();
     }
 
-    ctx.strokeStyle = 'rgba(20, 20, 19, 0.3)';
+    ctx.strokeStyle = 'rgba(20, 20, 19, 0.32)';
     ctx.lineWidth = 1;
+    ctx.strokeRect(8, 8, width - 16, height - 16);
+    ctx.strokeStyle = 'rgba(245, 244, 241, 0.42)';
     ctx.strokeRect(12, 12, width - 24, height - 24);
-    ctx.strokeStyle = 'rgba(245, 244, 241, 0.4)';
-    ctx.strokeRect(17, 17, width - 34, height - 34);
 
     ctx.fillStyle = '#141413';
     ctx.textAlign = 'center';
-    ctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText('STRATEGIC DIRECTION', width / 2, height / 2 - 22);
+    ctx.font = '600 10px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('MONTHLY RETAINER', width / 2, height / 2 - 18);
 
-    ctx.font = '500 24px "Cormorant Garamond", Georgia, serif';
-    ctx.fillText(
-      'Scratch to Reveal Our Winning Thesis',
-      width / 2,
-      height / 2 + 8,
-    );
+    ctx.font = '500 22px "Cormorant Garamond", Georgia, serif';
+    ctx.fillText('Scratch to Reveal Investment', width / 2, height / 2 + 8);
 
     ctx.fillStyle = 'rgba(20, 20, 19, 0.72)';
-    ctx.font = '500 12px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText(
-      'Drag across the brushed brass seal',
-      width / 2,
-      height / 2 + 34,
-    );
+    ctx.font = '500 11px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('Drag across the brass seal', width / 2, height / 2 + 28);
     ctx.restore();
   }, []);
 
@@ -118,7 +110,7 @@ export function AtelierScratchReveal({
     const imageData = ctx.getImageData(0, 0, width, height).data;
     let cleared = 0;
     let sampled = 0;
-    const stride = 24;
+    const stride = 20;
     for (let i = 3; i < imageData.length; i += 4 * stride) {
       sampled += 1;
       if (imageData[i] < 128) {
@@ -152,7 +144,7 @@ export function AtelierScratchReveal({
     ctx.globalCompositeOperation = 'destination-out';
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    ctx.lineWidth = 44 * scaleX;
+    ctx.lineWidth = 42 * scaleX;
 
     if (lastPointRef.current) {
       ctx.beginPath();
@@ -161,14 +153,14 @@ export function AtelierScratchReveal({
       ctx.stroke();
     } else {
       ctx.beginPath();
-      ctx.arc(x, y, 22 * scaleX, 0, Math.PI * 2);
+      ctx.arc(x, y, 21 * scaleX, 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.restore();
 
     lastPointRef.current = { x, y };
     moveCounterRef.current += 1;
-    if (moveCounterRef.current % 6 === 0) {
+    if (moveCounterRef.current % 5 === 0) {
       measureCoverage();
     }
   };
@@ -209,41 +201,33 @@ export function AtelierScratchReveal({
   };
 
   return (
-    <div
-      className="bg-[#141413] text-[#F5F4F1] border border-[#141413]/15 p-6 sm:p-8"
-      data-testid="scratch-reveal-card"
-    >
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#F5F4F1]/12">
-        <div>
-          <p className="font-mono-tabular text-xs uppercase tracking-[0.18em] text-[#C5A572]">
-            Atelier Positioning Reveal
-          </p>
-          <h3 className="mt-1 font-display text-2xl font-medium text-[#F5F4F1]">
-            The Lane AHS Can Own First
-          </h3>
-        </div>
+    <div data-testid="scratch-reveal-card">
+      <div className="flex items-center justify-between gap-3 mb-3">
+        <p className="font-mono-tabular text-xs uppercase tracking-[0.2em] text-[#C5A572]">
+          {PACKAGE_DETAILS.name}
+        </p>
 
-        <div className="flex items-center gap-3">
-          <span className="font-mono-tabular text-xs text-[#F5F4F1]/70">
-            {revealed ? '100% Unlocked' : `${percentCleared}% Revealed`}
+        <div className="flex items-center gap-2.5">
+          <span className="font-mono-tabular text-[11px] text-[#F5F4F1]/65">
+            {revealed ? 'Unlocked' : `${percentCleared}%`}
           </span>
           {revealed ? (
             <button
               type="button"
               onClick={handleResetFoil}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[#F5F4F1]/20 text-[#F5F4F1]/80 hover:border-[#C5A572] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium border border-[#F5F4F1]/20 text-[#F5F4F1]/80 hover:border-[#C5A572] transition-colors cursor-pointer"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>Reset Foil</span>
+              <RotateCcw className="w-3 h-3" />
+              <span>Reset</span>
             </button>
           ) : (
             <button
               type="button"
               onClick={handleInstantReveal}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium border border-[#C5A572]/50 text-[#C5A572] hover:bg-[#C5A572] hover:text-[#141413] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium border border-[#C5A572]/50 text-[#C5A572] hover:bg-[#C5A572] hover:text-[#141413] transition-colors cursor-pointer"
             >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Reveal Thesis</span>
+              <Sparkles className="w-3 h-3" />
+              <span>Reveal</span>
             </button>
           )}
         </div>
@@ -251,26 +235,17 @@ export function AtelierScratchReveal({
 
       <div
         ref={containerRef}
-        className="relative mt-5 min-h-[196px] bg-[#1E1D1B] border border-[#C5A572]/35 overflow-hidden select-none"
+        className="relative min-h-[138px] bg-[#1E1D1B] border border-[#C5A572]/40 overflow-hidden select-none"
       >
         <div
-          className="relative z-10 p-6 sm:p-8 flex flex-col justify-between min-h-[196px]"
-          data-testid="scratch-insight-content"
+          className="relative z-10 px-5 py-6 flex flex-col justify-center min-h-[138px]"
+          data-testid="scratch-retainer-content"
         >
-          <div>
-            <p className="inline-flex items-center gap-2 font-mono-tabular text-xs uppercase tracking-[0.16em] text-[#C5A572]">
-              <CheckCircle2 className="w-4 h-4" />
-              <span>{SCRATCH_INSIGHT_CARD.eyebrow}</span>
-            </p>
-            <h4 className="mt-2.5 font-display text-2xl sm:text-3xl font-medium text-[#F5F4F1] leading-snug">
-              {SCRATCH_INSIGHT_CARD.title}
-            </h4>
-            <p className="mt-2 text-sm text-[#F5F4F1]/80 leading-relaxed max-w-3xl">
-              {SCRATCH_INSIGHT_CARD.description}
-            </p>
-          </div>
-          <p className="mt-4 pt-3 border-t border-[#F5F4F1]/10 text-xs text-[#F5F4F1]/60">
-            {SCRATCH_INSIGHT_CARD.note}
+          <p className="font-display text-5xl sm:text-[3.4rem] font-medium text-[#F5F4F1] leading-none">
+            {PACKAGE_DETAILS.priceDisplay}
+          </p>
+          <p className="mt-2.5 text-xs uppercase tracking-[0.18em] text-[#C5A572]">
+            {PACKAGE_DETAILS.billingCycle} · {PACKAGE_DETAILS.horizon}
           </p>
         </div>
 
@@ -281,7 +256,7 @@ export function AtelierScratchReveal({
           onPointerUp={handlePointerEnd}
           onPointerCancel={handlePointerEnd}
           onPointerLeave={handlePointerEnd}
-          aria-label="Scratch brass foil surface to reveal AHS strategic thesis"
+          aria-label="Scratch brass foil surface to reveal monthly retainer investment"
           className={`absolute inset-0 z-20 w-full h-full touch-none cursor-crosshair transition-opacity duration-500 ${
             revealed ? 'opacity-0 pointer-events-none' : 'opacity-100'
           }`}

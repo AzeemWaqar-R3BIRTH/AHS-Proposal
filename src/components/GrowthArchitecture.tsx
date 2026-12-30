@@ -382,7 +382,7 @@ export function GrowthArchitecture() {
             </div>
 
             <div className="mt-6 pt-4 border-t border-[#141413]/12 text-xs text-[#5A5853]">
-              Part of the complete PKR 350,000 monthly retainer. No separate line item charges.
+              Included inside your single monthly retainer package. No separate line item charges.
             </div>
           </div>
         </div>

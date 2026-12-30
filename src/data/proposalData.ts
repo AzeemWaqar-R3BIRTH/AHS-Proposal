@@ -259,14 +259,6 @@ export const COMPETITIVE_ADVANTAGES = [
   },
 ];
 
-export const SCRATCH_INSIGHT_CARD = {
-  eyebrow: 'Core Strategic Thesis · Unlocked',
-  title: 'Own Quiet Luxury. Let the Craft Close the Room.',
-  description:
-    'Karachi competitors chase loud wedding hype and broad retail volume. AHS House of Bespoke wins DHA Phase 8 by positioning every piece as private architectural tailoring backed by effortless WhatsApp booking.',
-  note: 'Core creative direction guiding every Reel, carousel, and ad campaign.',
-};
-
 export const GROWTH_STATIONS: GrowthStation[] = [
   {
     id: 'reels-production',

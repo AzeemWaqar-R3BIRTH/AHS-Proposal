@@ -14,6 +14,7 @@ import {
   ROADMAP_PHASES,
 } from '../data/proposalData';
 import { BrandLockup } from './SeamlessLogos';
+import { AtelierScratchReveal } from './AtelierScratchReveal';
 
 interface ChaptersFiveToEightProps {
   onDownloadPdf: () => void;
@@ -52,15 +53,7 @@ export function ChaptersFiveToEight({
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-0 border border-[#141413]/15 overflow-hidden">
             <div className="lg:col-span-5 bg-[#141413] text-[#F5F4F1] p-8 sm:p-10 flex flex-col justify-between">
               <div>
-                <p className="font-mono-tabular text-xs uppercase tracking-[0.2em] text-[#C5A572]">
-                  {PACKAGE_DETAILS.name}
-                </p>
-                <p className="mt-4 font-display text-5xl sm:text-6xl font-medium text-[#F5F4F1] leading-none">
-                  {PACKAGE_DETAILS.priceDisplay}
-                </p>
-                <p className="mt-2.5 text-xs uppercase tracking-[0.18em] text-[#F5F4F1]/65">
-                  {PACKAGE_DETAILS.billingCycle} · {PACKAGE_DETAILS.horizon}
-                </p>
+                <AtelierScratchReveal />
 
                 <div className="mt-8 grid grid-cols-3 gap-4 py-6 border-t border-b border-[#F5F4F1]/12">
                   {PACKAGE_DETAILS.headlineDeliverables.map((metric) => (
